@@ -135,3 +135,34 @@ var cntObs   = new IntersectionObserver(function (entries) {
   });
 }, { threshold: 0.5 });
 counters.forEach(function (c) { cntObs.observe(c); });
+
+/* 8 ── TECH STACK FILTER ──────────────────────────────── */
+var pills     = document.querySelectorAll('.cat-pill');
+var techCards = document.querySelectorAll('.tech-card');
+
+pills.forEach(function(pill) {
+  pill.addEventListener('click', function() {
+    pills.forEach(function(p) { p.classList.remove('active'); });
+    pill.classList.add('active');
+    var f = pill.dataset.filter;
+    techCards.forEach(function(c) {
+      c.style.display = (f === 'all' || c.dataset.cat === f) ? '' : 'none';
+    });
+  });
+});
+
+
+/* 9 ── SCROLL REVEAL ───────────────────────────────────── */
+var revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+
+var revObs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('revealed');
+    } else {
+      entry.target.classList.remove('revealed');
+    }
+  });
+}, { threshold: 0.12 });
+
+revealEls.forEach(function(el) { revObs.observe(el); });
