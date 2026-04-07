@@ -166,3 +166,23 @@ var revObs = new IntersectionObserver(function(entries) {
 }, { threshold: 0.12 });
 
 revealEls.forEach(function(el) { revObs.observe(el); });
+
+/* 10 ── 3D CARD TILT ──────────────────────────────────── */
+document.querySelectorAll('.project-card').forEach(function(card) {
+  card.addEventListener('mousemove', function(e) {
+    var r = card.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width  - 0.5;
+    var y = (e.clientY - r.top)  / r.height - 0.5;
+    card.style.transform =
+      'perspective(800px) rotateY(' + (x * 11) + 'deg) rotateX(' + (-y * 11) + 'deg) translateZ(8px)';
+  });
+  card.addEventListener('mouseleave', function() {
+    card.style.transform = '';
+  });
+});
+
+/* 11 ── RESUME BUTTON ─────────────────────────────────── */
+document.getElementById('resumeBtn').addEventListener('click', function(e) {
+  e.preventDefault();
+  alert('Resume coming soon! Check back later.');
+});
