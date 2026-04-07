@@ -116,3 +116,22 @@ document.querySelectorAll('a, button, .tech-card, .project-card').forEach(functi
     ring.classList.remove('hovering');
   });
 });
+
+/* 6 ── COUNTER ────────────────────────────────────────── */
+var counters = document.querySelectorAll('.count-num');
+var cntObs   = new IntersectionObserver(function (entries) {
+  entries.forEach(function (entry) {
+    if (!entry.isIntersecting) return;
+    var el     = entry.target;
+    var target = +el.dataset.target;
+    var cur    = 0;
+    var step   = Math.max(1, Math.ceil(target / 40));
+    var t = setInterval(function () {
+      cur = Math.min(cur + step, target);
+      el.textContent = cur;
+      if (cur >= target) clearInterval(t);
+    }, 35);
+    cntObs.unobserve(el);
+  });
+}, { threshold: 0.5 });
+counters.forEach(function (c) { cntObs.observe(c); });
